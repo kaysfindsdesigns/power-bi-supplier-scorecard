@@ -1,0 +1,62 @@
+// Friday Dispatch | Who gets the first call?
+// Power BI Desktop: create each of the seven measures separately in PO.
+// Compare the two closes by changing day 17 to 18 in the first measure.
+// Display Received Rate and All Due Rate as percentages and Overdue USD as USD.
+
+As Of Day = DATE ( 2026, 12, 17 )
+
+Due Lines =
+VAR Cutoff = [As Of Day]
+RETURN
+    COALESCE (
+        COUNTROWS (
+            FILTER ( PO, PO[PromisedDate] <= Cutoff )
+        ), 0
+    )
+
+Received Due =
+VAR Cutoff = [As Of Day]
+RETURN
+    COALESCE (
+        COUNTROWS (
+            FILTER (
+                PO,
+                PO[PromisedDate] <= Cutoff
+                    && NOT ISBLANK ( PO[FirstReceiptDate] )
+                    && PO[FirstReceiptDate] <= Cutoff
+            )
+        ), 0
+    )
+
+On Time Due =
+VAR Cutoff = [As Of Day]
+RETURN
+    COALESCE (
+        COUNTROWS (
+            FILTER (
+                PO,
+                PO[PromisedDate] <= Cutoff
+                    && NOT ISBLANK ( PO[FirstReceiptDate] )
+                    && PO[FirstReceiptDate] <= PO[PromisedDate]
+            )
+        ), 0
+    )
+
+Received Rate = DIVIDE ( [On Time Due], [Received Due] )
+
+All Due Rate = DIVIDE ( [On Time Due], [Due Lines] )
+
+Overdue USD =
+VAR Cutoff = [As Of Day]
+RETURN
+    COALESCE (
+        SUMX (
+            FILTER (
+                PO,
+                PO[PromisedDate] <= Cutoff
+                    && ( ISBLANK ( PO[FirstReceiptDate] )
+                        || PO[FirstReceiptDate] > Cutoff )
+            ),
+            PO[LineUSD]
+        ), 0
+    )
