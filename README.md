@@ -5,10 +5,17 @@
 
 It's Thursday, December 17, 2026. Your record shop can make one call before the plants close. The dashboard shows how often each plant delivered on time.
 
+![Thursday at close. Birch delivered 3 of 3 received lines on time (100%). Cedar delivered 4 of 5 on time (80%). Which plant would you call?](supplier-scorecard.png)
+
+<details>
+<summary>Starting figures in table form</summary>
+
 | Supplier | On time among receipts | Dashboard score |
 | --- | ---: | ---: |
 | Birch | 3 of 3 | 100% |
 | Cedar | 4 of 5 | 80% |
+
+</details>
 
 **Your job is to get overdue stock moving. Who do you call?** Write down a name before you open the data. Keep that first answer for your portfolio.
 
